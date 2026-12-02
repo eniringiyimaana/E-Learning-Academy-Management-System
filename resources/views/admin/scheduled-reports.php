@@ -1,0 +1,10 @@
+<?php /** @var array $rows @var array $types */ ?>
+<div class="mb-7 flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-2xl font-bold">Scheduled reports</h2><p class="mt-1 text-sm text-slate-500">Email report summaries on a recurring schedule.</p></div><form method="post" action="<?= route('admin/scheduled-report-run') ?>"><?= csrf_field() ?><button class="btn-outline btn-sm">Run due reports</button></form></div>
+<section class="card mb-7 p-6"><h3 class="font-bold">Schedule a report</h3><form method="post" action="<?= route('admin/scheduled-report-save') ?>" class="mt-4 grid gap-4 sm:grid-cols-3"><?= csrf_field() ?>
+<input class="form-input" name="name" placeholder="Report name" required><select class="form-select" name="report_type"><?php foreach ($types as $key => $label): ?><option value="<?= e($key) ?>"><?= e($label) ?></option><?php endforeach; ?></select>
+<select class="form-select" name="frequency"><option value="daily">Daily</option><option value="weekly" selected>Weekly</option><option value="monthly">Monthly</option></select>
+<input class="form-input" type="email" name="recipient" placeholder="Recipient email" required><input class="form-input" type="number" name="course_id" placeholder="Course ID (optional)"><button class="btn-primary sm:col-span-3"><?= icon('plus', 'h-4 w-4') ?> Schedule</button></form></section>
+<section class="card"><div class="table-wrap"><table class="table-academy"><thead><tr><th>Name</th><th>Type</th><th>Frequency</th><th>Recipient</th><th>Next run</th><th>Status</th></tr></thead><tbody>
+<?php if (!$rows): ?><tr><td colspan="6" class="p-10 text-center text-slate-500">No scheduled reports.</td></tr><?php endif; ?>
+<?php foreach ($rows as $row): ?><tr><td class="font-semibold"><?= e($row['name']) ?></td><td><?= e($row['report_type']) ?></td><td><?= e($row['frequency']) ?></td><td><?= e($row['recipient']) ?></td><td><?= date_fmt($row['next_run_at'], true) ?></td><td><?= status_badge($row['status']) ?></td></tr><?php endforeach; ?>
+</tbody></table></div></section>

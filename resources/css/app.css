@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-slate-50 text-slate-700 antialiased; }
+  h1, h2, h3, h4, h5, h6 { @apply font-semibold text-slate-900; }
+  ::selection { @apply bg-brand-200 text-brand-950; }
+  input, select, textarea, button { font: inherit; }
+  /* Grid and flex children must be allowed to shrink below their content width;
+     otherwise wide tables and filter rows push the whole dashboard sideways. */
+  .grid > *, .flex > * { min-width: 0; }
+}
+
+@layer components {
+  .container-academy { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand-600 text-white shadow-sm hover:bg-brand-700 focus:ring-brand-500; }
+  .btn-gold { @apply btn bg-gold-400 text-slate-900 shadow-sm hover:bg-gold-300 focus:ring-gold-400; }
+  .btn-outline { @apply btn border border-slate-300 bg-white text-slate-700 hover:border-brand-400 hover:text-brand-700 focus:ring-brand-400; }
+  .btn-ghost { @apply btn text-slate-600 hover:bg-slate-100 focus:ring-slate-300; }
+  .btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .btn-block { @apply w-full; }
+
+  .card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-card; }
+  .card-body { @apply p-5 sm:p-6; }
+  .stat-card { @apply card p-5 transition hover:-translate-y-0.5 hover:shadow-soft; }
+
+  .form-label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
+  .form-input { @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100; }
+  .form-textarea { @apply form-input min-h-[110px] resize-y; }
+  .form-select { @apply form-input pr-10; }
+  .form-error { @apply mt-1 text-xs font-medium text-rose-600; }
+
+  .section-pad { @apply py-16 sm:py-20; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.2em] text-brand-600; }
+  .section-title { @apply mt-3 font-serif text-3xl font-bold leading-tight text-slate-900 sm:text-4xl; }
+  .muted { @apply text-slate-500; }
+
+  .nav-link { @apply whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-medium text-slate-600 transition hover:bg-brand-50 hover:text-brand-700; }
+  .nav-link-active { @apply bg-brand-50 text-brand-700; }
+
+  .side-link { @apply flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-900; }
+  .side-link-active { @apply bg-brand-600 text-white shadow-sm hover:bg-brand-600 hover:text-white; }
+
+  .table-wrap { @apply min-w-0 max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-white; }
+  .table-academy { @apply min-w-full divide-y divide-slate-200 text-sm; }
+  .table-academy thead { @apply bg-slate-50 text-left text-xs font-semibold uppercase tracking-wider text-slate-500; }
+  .table-academy th { @apply px-4 py-3; }
+  .table-academy td { @apply px-4 py-3 align-middle; }
+  .table-academy tbody tr { @apply hover:bg-slate-50/70; }
+
+  .chip { @apply inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600; }
+  .progress-track { @apply h-2 w-full overflow-hidden rounded-full bg-slate-100; }
+  .progress-fill { @apply h-full rounded-full bg-brand-600 transition-all duration-500; }
+
+  .alert { @apply flex items-start gap-3 rounded-xl border px-4 py-3 text-sm; }
+  .alert-success { @apply alert border-emerald-200 bg-emerald-50 text-emerald-800; }
+  .alert-error { @apply alert border-rose-200 bg-rose-50 text-rose-800; }
+  .alert-warning { @apply alert border-amber-200 bg-amber-50 text-amber-800; }
+  .alert-info { @apply alert border-sky-200 bg-sky-50 text-sky-800; }
+
+  .hero-pattern {
+    background-image: radial-gradient(circle at 15% 20%, rgba(255,255,255,.13) 0, transparent 35%),
+                      radial-gradient(circle at 85% 80%, rgba(20,184,166,.22) 0, transparent 42%);
+  }
+  .grid-pattern {
+    background-image: linear-gradient(rgba(148,163,184,.08) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(148,163,184,.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+}

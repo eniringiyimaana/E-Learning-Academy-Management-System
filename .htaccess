@@ -1,0 +1,11 @@
+# Apache configuration — restrict direct access to application internals.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(app|config|database|resources|storage|vendor|node_modules)(/|$) - [F,L]
+</IfModule>
+
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,7 @@
+<?php /** @var array $rows */ ?>
+<div class="mb-7"><h2 class="text-2xl font-bold">Alumni profiles</h2><p class="mt-1 text-sm text-slate-500">Approve profiles for the public alumni directory.</p></div>
+<?php partial('table_filters', ['fields' => $filterFields]); ?>
+<section class="card"><div class="table-wrap"><table class="table-academy"><thead><tr><th>Name</th><th>Year</th><th>Employment</th><th>Employer</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+<?php if (!$rows): ?><tr><td colspan="6" class="p-10 text-center text-slate-500">No alumni profiles yet.</td></tr><?php endif; ?>
+<?php foreach ($rows as $row): ?><tr><td class="font-semibold"><?= e($row['name']) ?><span class="block text-xs text-slate-400"><?= e($row['email']) ?></span></td><td><?= e($row['graduation_year'] ?? '—') ?></td><td><?= e(str_replace('_', ' ', $row['employment_status'] ?? '')) ?></td><td><?= e($row['employer'] ?? '—') ?></td><td><?= status_badge($row['status']) ?></td><td><form method="post" action="<?= route('admin/alumni-action') ?>" class="flex gap-1"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $row['id'] ?>"><button class="btn-primary btn-sm" name="do" value="approved">Approve</button><button class="btn-outline btn-sm" name="do" value="hidden">Hide</button></form></td></tr><?php endforeach; ?>
+</tbody></table></div><div class="px-6 pb-5"><?php partial('pagination', ['pagination' => $pagination, 'label' => 'alumni']); ?></div></section>

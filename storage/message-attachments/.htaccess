@@ -1,0 +1,2 @@
+# Message attachments are served by MessageController@download only.
+Require all denied

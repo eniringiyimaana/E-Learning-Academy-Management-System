@@ -1,0 +1,6 @@
+<?php /** @var array $rows @var array $student */ ?>
+<div class="mb-7 flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-2xl font-bold">Academic transcript</h2><p class="mt-1 text-sm text-slate-500"><?= e($student['first_name'] . ' ' . $student['last_name']) ?> · <?= e($student['email']) ?></p></div><a class="btn-primary" href="<?= route('student/transcript-pdf') ?>"><?= icon('download', 'h-4 w-4') ?> Download PDF</a></div>
+<section class="card"><div class="table-wrap"><table class="table-academy"><thead><tr><th>Course</th><th>Progress</th><th>Weighted score</th><th>Grade</th><th>Certificate</th></tr></thead><tbody>
+<?php if (!$rows): ?><tr><td colspan="5" class="p-10 text-center text-slate-500">No courses yet.</td></tr><?php endif; ?>
+<?php foreach ($rows as $row): ?><tr><td class="font-semibold"><?= e($row['course_code'] . ' — ' . $row['course_title']) ?></td><td><?= (int) $row['progress_percent'] ?>% <span class="text-xs text-slate-400"><?= e($row['status']) ?></span></td><td><?= (float) $row['score_percent'] ?>%</td><td><span class="chip"><?= e($row['letter']) ?></span></td><td><?= e($row['certificate_number'] ?? '—') ?> <?= $row['expires_at'] ? '<span class="text-xs text-slate-400">expires ' . e(date_fmt($row['expires_at'])) . '</span>' : '' ?></td></tr><?php endforeach; ?>
+</tbody></table></div></section>

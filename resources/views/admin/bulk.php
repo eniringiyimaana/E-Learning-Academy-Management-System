@@ -1,0 +1,7 @@
+<?php /** @var array $rows */ ?>
+<div class="mb-7 flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-2xl font-bold">Bulk data</h2><p class="mt-1 text-sm text-slate-500">Import users from CSV or export the full user list.</p></div><a class="btn-outline" href="<?= route('admin/bulk-export') ?>"><?= icon('download', 'h-4 w-4') ?> Export CSV</a></div>
+<section class="card mb-7 p-6"><h3 class="font-bold">Import users</h3><p class="mt-1 text-xs text-slate-500">CSV columns: first_name, last_name, email, phone, role (student/instructor/admin/parent). New accounts use the temporary password ChangeMe123.</p>
+<form method="post" action="<?= route('admin/bulk-import') ?>" enctype="multipart/form-data" class="mt-4 flex flex-wrap gap-3"><?= csrf_field() ?><input class="form-input" type="file" name="csv" accept=".csv,text/csv" required><button class="btn-primary"><?= icon('upload', 'h-4 w-4') ?> Import</button></form></section>
+<section class="card"><div class="table-wrap"><table class="table-academy"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Status</th><th>Registered</th></tr></thead><tbody>
+<?php foreach ($rows as $row): ?><tr><td><?= (int) $row['id'] ?></td><td class="font-semibold"><?= e($row['first_name'] . ' ' . $row['last_name']) ?></td><td><?= e($row['email']) ?></td><td><?= status_badge($row['status']) ?></td><td><?= date_fmt($row['created_at']) ?></td></tr><?php endforeach; ?>
+</tbody></table></div></section>

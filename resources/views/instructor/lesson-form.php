@@ -1,0 +1,20 @@
+<?php /** @var array $lesson $courses $modules */ $l = $lesson ?? []; ?>
+<div class="mb-6"><a href="<?= route('instructor/lessons') ?>" class="inline-flex items-center gap-1 text-xs text-brand-700"><?= icon('arrow-left', 'h-4 w-4') ?> Lessons</a><h2 class="mt-2 text-2xl font-bold"><?= $lesson ? 'Edit Lesson' : 'Create Lesson' ?></h2></div>
+<form method="post" action="<?= route('instructor/lesson-save') ?>" enctype="multipart/form-data" class="card p-6 sm:p-8">
+  <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) ($l['id'] ?? 0) ?>">
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div><label class="form-label" for="course_id">Course *</label><select class="form-select" id="course_id" name="course_id" required><?php foreach ($courses as $course): ?><option value="<?= (int) $course['id'] ?>" <?= (int) ($l['course_id'] ?? 0) === (int) $course['id'] ? 'selected' : '' ?>><?= e($course['title']) ?></option><?php endforeach; ?></select></div>
+    <div><label class="form-label" for="module_id">Module *</label><select class="form-select" id="module_id" name="module_id" required><?php foreach ($modules as $module): ?><option value="<?= (int) $module['id'] ?>" <?= (int) ($l['module_id'] ?? 0) === (int) $module['id'] ? 'selected' : '' ?>><?= e($module['title']) ?> (<?= e($module['course_id']) ?>)</option><?php endforeach; ?></select></div>
+    <div class="sm:col-span-2"><label class="form-label" for="title">Lesson title *</label><input class="form-input" id="title" name="title" value="<?= e($l['title'] ?? '') ?>" required></div>
+    <div class="sm:col-span-2"><label class="form-label" for="description">Short description</label><textarea class="form-textarea" id="description" name="description"><?= e($l['description'] ?? '') ?></textarea></div>
+    <div class="sm:col-span-2"><label class="form-label" for="content">Lesson content</label><textarea class="form-textarea" id="content" name="content" rows="8"><?= e($l['content'] ?? '') ?></textarea></div>
+    <div class="sm:col-span-2"><label class="form-label" for="video_url">Embedded video URL</label><input class="form-input" id="video_url" name="video_url" value="<?= e($l['video_url'] ?? '') ?>" placeholder="https://www.youtube.com/embed/..."></div>
+    <div class="sm:col-span-2"><label class="form-label" for="video_file">Or upload local video/audio</label><input class="form-input" type="file" id="video_file" name="video_file" accept=".mp4,.webm,.mp3,.m4a"><?php if (!empty($l['video_file'])): ?><p class="mt-1 text-xs text-slate-500">Current: <?= e(basename($l['video_file'])) ?></p><?php endif; ?></div>
+    <div><label class="form-label" for="duration_minutes">Duration (minutes)</label><input class="form-input" type="number" id="duration_minutes" name="duration_minutes" value="<?= e($l['duration_minutes'] ?? 0) ?>"></div>
+    <div><label class="form-label" for="sort_order">Sort order</label><input class="form-input" type="number" id="sort_order" name="sort_order" value="<?= e($l['sort_order'] ?? 0) ?>"></div>
+    <div><label class="form-label" for="available_from">Available from (drip release)</label><input class="form-input" type="datetime-local" id="available_from" name="available_from" value="<?= !empty($l['available_from']) ? date('Y-m-d\TH:i', strtotime($l['available_from'])) : '' ?>"></div>
+    <div><label class="form-label" for="status">Status</label><select class="form-select" id="status" name="status"><?php foreach (['published', 'draft'] as $status): ?><option value="<?= $status ?>" <?= ($l['status'] ?? 'published') === $status ? 'selected' : '' ?>><?= e(ucfirst($status)) ?></option><?php endforeach; ?></select></div>
+    <div class="flex items-end"><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_preview" value="1" <?= !empty($l['is_preview']) ? 'checked' : '' ?> class="h-4 w-4 accent-brand-600"> Free preview lesson</label></div>
+  </div>
+  <div class="mt-8 flex gap-3 border-t border-slate-100 pt-6"><button class="btn-primary" type="submit"><?= icon('check', 'h-4 w-4') ?> Save lesson</button><a class="btn-ghost" href="<?= route('instructor/lessons') ?>">Cancel</a></div>
+</form>

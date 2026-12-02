@@ -1,0 +1,7 @@
+<?php /** @var array $rows */ ?>
+<div class="mb-7 flex flex-wrap items-center justify-between gap-3"><div><h2 class="text-2xl font-bold">Quizzes</h2><p class="mt-1 text-sm text-slate-500">Short assessments with objective and written questions.</p></div><a class="btn-primary" href="<?= route('instructor/quiz-form') ?>"><?= icon('plus', 'h-4 w-4') ?> New quiz</a></div>
+<?php partial('table_filters', ['fields' => $filterFields]); ?>
+<section class="card"><div class="table-wrap"><table class="table-academy"><thead><tr><th>Quiz</th><th>Course</th><th>Questions</th><th>Attempts</th><th>Pass</th><th>Status</th><th class="text-right">Action</th></tr></thead><tbody>
+<?php if (!$rows): ?><tr><td colspan="7" class="p-10 text-center text-slate-500">No quizzes yet.</td></tr><?php endif; ?>
+<?php foreach ($rows as $row): ?><tr><td class="font-semibold"><?= e($row['title']) ?></td><td><?= e($row['course_title']) ?></td><td><?= (int) $row['question_count'] ?></td><td><?= (int) $row['attempts'] ?></td><td><?= (float) $row['pass_score'] ?>%</td><td><?= status_badge($row['status']) ?></td><td class="text-right"><a class="btn-ghost btn-sm" href="<?= route('instructor/quiz-questions', ['id' => $row['id']]) ?>">Questions</a><a class="btn-ghost btn-sm" href="<?= route('instructor/quiz-form', ['id' => $row['id']]) ?>">Edit</a></td></tr><?php endforeach; ?>
+</tbody></table></div><div class="px-6 pb-5"><?php partial('pagination', ['pagination' => $pagination, 'label' => 'quizzes']); ?></div></section>

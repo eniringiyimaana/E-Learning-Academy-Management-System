@@ -1,0 +1,7 @@
+<?php /** @var array $rows */ ?>
+<div class="mb-7"><h2 class="text-2xl font-bold">Forum moderation</h2><p class="mt-1 text-sm text-slate-500">Pin, lock or hide discussion topics.</p></div>
+<?php partial('table_filters', ['fields' => $filterFields]); ?>
+<section class="card"><div class="table-wrap"><table class="table-academy"><thead><tr><th>Topic</th><th>Category</th><th>Author</th><th>Status</th><th class="text-right">Actions</th></tr></thead><tbody>
+<?php if (!$rows): ?><tr><td colspan="5" class="p-10 text-center text-slate-500">No topics yet.</td></tr><?php endif; ?>
+<?php foreach ($rows as $row): ?><tr><td class="font-semibold"><?= e($row['title']) ?> <?= $row['is_pinned'] ? '<span class="chip">Pinned</span>' : '' ?> <?= $row['is_locked'] ? '<span class="chip">Locked</span>' : '' ?></td><td><?= e($row['category_name']) ?></td><td><?= e($row['author']) ?></td><td><?= status_badge($row['status']) ?></td><td class="text-right"><form method="post" action="<?= route('admin/forum-moderate') ?>" class="flex justify-end gap-1"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $row['id'] ?>"><button class="btn-ghost btn-sm" name="do" value="pin">Pin</button><button class="btn-ghost btn-sm" name="do" value="lock">Lock</button><button class="btn-ghost btn-sm" name="do" value="hide">Hide</button></form></td></tr><?php endforeach; ?>
+</tbody></table></div><div class="px-6 pb-5"><?php partial('pagination', ['pagination' => $pagination, 'label' => 'topics']); ?></div></section>

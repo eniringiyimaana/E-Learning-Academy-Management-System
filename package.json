@@ -1,0 +1,14 @@
+{
+  "name": "ycbn-career-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YCBN Career & Leadership Academy portal",
+  "scripts": {
+    "build": "tailwindcss -i ./resources/css/app.css -o ./public/assets/css/app.css --minify",
+    "watch": "tailwindcss -i ./resources/css/app.css -o ./public/assets/css/app.css --watch"
+  },
+  "devDependencies": {
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "tailwindcss": "^3.4.17"
+  }
+}

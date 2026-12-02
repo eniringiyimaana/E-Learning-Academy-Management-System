@@ -1,0 +1,11 @@
+<?php /** @var array $rows @var array $courses */ ?>
+<div class="mb-7"><h2 class="text-2xl font-bold">Coupons</h2><p class="mt-1 text-sm text-slate-500">Discounts students can apply at online checkout.</p></div>
+<section class="card mb-7 p-6"><h3 class="font-bold">Add coupon</h3><form method="post" action="<?= route('admin/coupon-save') ?>" class="mt-4 grid gap-4 sm:grid-cols-3"><?= csrf_field() ?>
+<input class="form-input" name="code" placeholder="Code" required><select class="form-select" name="type"><option value="percent">Percent</option><option value="fixed">Fixed amount</option></select><input class="form-input" type="number" step="0.01" name="value" placeholder="Value" required>
+<select class="form-select" name="course_id"><option value="">All courses</option><?php foreach ($courses as $c): ?><option value="<?= (int) $c['id'] ?>"><?= e($c['title']) ?></option><?php endforeach; ?></select>
+<input class="form-input" type="number" name="max_uses" placeholder="Max uses"><input class="form-input" type="datetime-local" name="expires_at"><label class="flex items-center gap-2 text-sm"><input type="checkbox" name="status" value="active" checked> Active</label><button class="btn-primary sm:col-span-3"><?= icon('plus', 'h-4 w-4') ?> Save coupon</button></form></section>
+<?php partial('table_filters', ['fields' => $filterFields]); ?>
+<section class="card"><div class="table-wrap"><table class="table-academy"><thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Course</th><th>Uses</th><th>Expires</th><th>Status</th></tr></thead><tbody>
+<?php if (!$rows): ?><tr><td colspan="7" class="p-10 text-center text-slate-500">No coupons yet.</td></tr><?php endif; ?>
+<?php foreach ($rows as $row): ?><tr><td class="font-semibold"><?= e($row['code']) ?></td><td><?= e($row['type']) ?></td><td><?= $row['type'] === 'percent' ? (float) $row['value'] . '%' : money($row['value']) ?></td><td><?= e($row['course_title'] ?? 'All courses') ?></td><td><?= (int) $row['used_count'] ?> / <?= e($row['max_uses'] ?? '∞') ?></td><td><?= date_fmt($row['expires_at'], true) ?></td><td><?= status_badge($row['status']) ?></td></tr><?php endforeach; ?>
+</tbody></table></div><div class="px-6 pb-5"><?php partial('pagination', ['pagination' => $pagination, 'label' => 'coupons']); ?></div></section>

@@ -1,0 +1,14 @@
+<?php /** @var array|null $quiz @var array $courses */ $q = $quiz ?? []; ?>
+<div class="mb-6"><a class="text-xs font-semibold text-brand-700 hover:underline" href="<?= route('instructor/quizzes') ?>">← Quizzes</a><h2 class="mt-2 text-2xl font-bold"><?= $quiz ? 'Edit quiz' : 'New quiz' ?></h2></div>
+<section class="card p-6"><form method="post" action="<?= route('instructor/quiz-save') ?>" class="grid gap-5 sm:grid-cols-2"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) ($q['id'] ?? 0) ?>">
+  <div class="sm:col-span-2"><label class="form-label">Title *</label><input class="form-input" name="title" value="<?= e($q['title'] ?? '') ?>" required></div>
+  <div><label class="form-label">Course *</label><select class="form-select" name="course_id" required><option value="">Choose…</option><?php foreach ($courses as $course): ?><option value="<?= (int) $course['id'] ?>" <?= (int) ($q['course_id'] ?? 0) === (int) $course['id'] ? 'selected' : '' ?>><?= e($course['title']) ?></option><?php endforeach; ?></select></div>
+  <div><label class="form-label">Pass score (%)</label><input class="form-input" type="number" name="pass_score" value="<?= e($q['pass_score'] ?? 50) ?>"></div>
+  <div><label class="form-label">Time limit (minutes)</label><input class="form-input" type="number" name="time_limit_minutes" value="<?= e($q['time_limit_minutes'] ?? 30) ?>"></div>
+  <div><label class="form-label">Maximum attempts</label><input class="form-input" type="number" name="max_attempts" value="<?= e($q['max_attempts'] ?? 2) ?>"></div>
+  <div><label class="form-label">Due date</label><input class="form-input" type="datetime-local" name="due_date" value="<?= !empty($q['due_date']) ? date('Y-m-d\TH:i', strtotime($q['due_date'])) : '' ?>"></div>
+  <div><label class="form-label">Status</label><select class="form-select" name="status"><?php foreach (['published' => 'Published', 'draft' => 'Draft', 'closed' => 'Closed'] as $key => $label): ?><option value="<?= $key ?>" <?= ($q['status'] ?? 'published') === $key ? 'selected' : '' ?>><?= $label ?></option><?php endforeach; ?></select></div>
+  <div class="sm:col-span-2"><label class="form-label">Description</label><textarea class="form-textarea" name="description" rows="3"><?= e($q['description'] ?? '') ?></textarea></div>
+  <div class="sm:col-span-2 flex flex-wrap gap-6 text-sm"><label><input type="checkbox" name="randomize_questions" value="1" <?= !empty($q['randomize_questions']) ? 'checked' : '' ?>> Randomise questions</label><label><input type="checkbox" name="randomize_options" value="1" <?= !empty($q['randomize_options']) ? 'checked' : '' ?>> Randomise options</label><label><input type="checkbox" name="show_results" value="1" <?= ($q['show_results'] ?? 1) ? 'checked' : '' ?>> Show results immediately</label></div>
+  <div class="sm:col-span-2"><button class="btn-primary"><?= icon('check', 'h-4 w-4') ?> Save quiz</button></div>
+</form></section>
